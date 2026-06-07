@@ -17,6 +17,12 @@ class MailSender
     {
         $result = false;
         try {        
+            // Validate sender to prevent sendmail argument injection
+            $sender = filter_var($sender, FILTER_VALIDATE_EMAIL);
+            if ($sender === false) {
+                return false;
+            }
+
             // Create E-mail message
             $mail = new Message();
             $mail->setBody($text);
@@ -25,7 +31,7 @@ class MailSender
             $mail->setSubject($subject);
 
             // Send E-mail message
-            $transport = new Sendmail('-f'.$sender);
+            $transport = new Sendmail('-f' . $sender);
             $transport->send($mail);
             $result = true;
         } catch(\Exception $e) {

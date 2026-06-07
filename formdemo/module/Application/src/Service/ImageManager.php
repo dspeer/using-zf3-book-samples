@@ -33,8 +33,7 @@ class ImageManager
     public function getImagePathByName($fileName) 
     {
         // Take some precautions to make file name secure
-        $fileName = str_replace("/", "", $fileName);  // Remove slashes
-        $fileName = str_replace("\\", "", $fileName); // Remove back-slashes
+        $fileName = basename($fileName);
                 
         // Return concatenated directory name and file name.
         return $this->saveToDir . $fileName;                

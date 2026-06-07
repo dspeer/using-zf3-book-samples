@@ -34,9 +34,8 @@ class DownloadController extends AbstractActionController
             return;
         }
         
-        // Take some precautions to Make file name secure
-        $fileName = str_replace("/", "", $fileName);  // Remove slashes
-        $fileName = str_replace("\\", "", $fileName); // Remove back-slashes
+        // Take some precautions to make file name secure
+        $fileName = basename($fileName);
         
         // Try to open file
         $path = './data/download/' . $fileName;

@@ -140,8 +140,9 @@ class UserManager
     }
     
     /**
-     * This method checks if at least one user presents, and if not, creates 
-     * 'Admin' user with email 'admin@example.com' and password 'Secur1ty'. 
+     * This method checks if at least one user presents, and if not, creates
+     * a default 'Admin' user. Credentials should be configured via the
+     * 'default_admin' config key; falls back to defaults for demo purposes.
      */
     public function createAdminUserIfNotExists()
     {
@@ -151,11 +152,15 @@ class UserManager
             $this->permissionManager->createDefaultPermissionsIfNotExist();
             $this->roleManager->createDefaultRolesIfNotExist();
             
+            $defaultAdmin = isset($this->config['default_admin']) ? $this->config['default_admin'] : [];
+            $adminEmail = isset($defaultAdmin['email']) ? $defaultAdmin['email'] : 'admin@example.com';
+            $adminPassword = isset($defaultAdmin['password']) ? $defaultAdmin['password'] : 'Secur1ty';
+
             $user = new User();
-            $user->setEmail('admin@example.com');
+            $user->setEmail($adminEmail);
             $user->setFullName('Admin');
             $bcrypt = new Bcrypt();
-            $passwordHash = $bcrypt->create('Secur1ty');        
+            $passwordHash = $bcrypt->create($adminPassword);        
             $user->setPassword($passwordHash);
             $user->setStatus(User::STATUS_ACTIVE);
             $user->setDateCreated(date('Y-m-d H:i:s'));
@@ -231,8 +236,12 @@ class UserManager
         // Send an email to user.
         $subject = 'Password Reset';
             
-        $httpHost = isset($_SERVER['HTTP_HOST'])?$_SERVER['HTTP_HOST']:'localhost';
-        $passwordResetUrl = 'http://' . $httpHost . '/set-password?token=' . $token . "&email=" . $user->getEmail();
+        $httpHost = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+        $allowedHosts = isset($this->config['allowed_hosts']) ? $this->config['allowed_hosts'] : ['localhost'];
+        if (!in_array($httpHost, $allowedHosts, true)) {
+            $httpHost = $allowedHosts[0];
+        }
+        $passwordResetUrl = 'https://' . $httpHost . '/set-password?token=' . $token . "&email=" . urlencode($user->getEmail());
         
         // Produce HTML of password reset email
         $bodyHtml = $this->viewRenderer->render(

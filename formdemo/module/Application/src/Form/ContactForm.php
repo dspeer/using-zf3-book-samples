@@ -119,20 +119,19 @@ class ContactForm extends Form
             ],
         ]);*/
         
-        // Add the CAPTCHA field
-        /*$this->add([
-            'type'  => 'captcha',
-            'name' => 'captcha',
-            'attributes' => [],
-            'options' => [
-                'label' => 'Human check',
-                'captcha' => [
-                    'class' => 'ReCaptcha',
-                    'privKey' => '6LfTK-0SAAAAAKh1bxR8X0hLagfexs8UIvfYKsJb',
-                    'pubKey' => '6LfTK-0SAAAAANNmfx5Vw-IxoDW_ucUkK2uxdz_k',                     
-                ],
-            ],
-        ]);*/
+        // ReCaptcha example (configure keys via environment/config, never hardcode):
+        // $this->add([
+        //     'type'  => 'captcha',
+        //     'name' => 'captcha',
+        //     'options' => [
+        //         'label' => 'Human check',
+        //         'captcha' => [
+        //             'class' => 'ReCaptcha',
+        //             'privKey' => getenv('RECAPTCHA_PRIVATE_KEY'),
+        //             'pubKey' => getenv('RECAPTCHA_PUBLIC_KEY'),
+        //         ],
+        //     ],
+        // ]);
         
         // Add the CSRF field
         $this->add([

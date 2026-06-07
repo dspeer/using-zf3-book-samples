@@ -19,8 +19,12 @@ if ($_SERVER['REQUEST_METHOD']=='POST') {
     $password = $_POST['password'];
     
     // Authenticate user.
+    // SECURITY: In production, credentials must be stored in a database with
+    // hashed passwords, not hardcoded. This is a demo-only example.
+    $adminEmail = getenv('ADMIN_EMAIL') ?: 'admin@example.com';
+    $adminPassword = getenv('ADMIN_PASSWORD') ?: 'Secur1ty';
     $authenticated = false;
-    if ($email=='admin@example.com' && $password=='Secur1ty') {
+    if ($email === $adminEmail && $password === $adminPassword) {
         $authenticated = true;
         
         // Save identity to session.
