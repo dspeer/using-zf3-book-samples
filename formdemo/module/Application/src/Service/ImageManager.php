@@ -60,6 +60,9 @@ class ImageManager
         // Scan the directory and create the list of uploaded files.
         $files = array();        
         $handle  = opendir($this->saveToDir);
+        if ($handle === false) {
+            throw new \Exception('Could not open directory for reading: ' . $this->saveToDir);
+        }
         while (false !== ($entry = readdir($handle))) {
             
             if($entry=='.' || $entry=='..')
@@ -119,7 +122,11 @@ class ImageManager
     public  function resizeImage($filePath, $desiredWidth = 240) 
     {
         // Get original image dimensions.
-        list($originalWidth, $originalHeight) = getimagesize($filePath);
+        $imageSize = getimagesize($filePath);
+        if ($imageSize === false) {
+            throw new \Exception('Could not get image size for: ' . $filePath);
+        }
+        list($originalWidth, $originalHeight) = $imageSize;
 
         // Calculate aspect ratio
         $aspectRatio = $originalWidth/$originalHeight;
@@ -139,7 +146,10 @@ class ImageManager
                 $desiredWidth, $desiredHeight, $originalWidth, $originalHeight);
 
         // Save the resized image to temporary location
-        $tmpFileName = @tempnam("/tmp", "FOO");
+        $tmpFileName = tempnam("/tmp", "FOO");
+        if ($tmpFileName === false) {
+            throw new \Exception('Could not create temporary file for resized image');
+        }
         imagejpeg($resultingImage, $tmpFileName, 80);
         
         // Return the path to resulting image.

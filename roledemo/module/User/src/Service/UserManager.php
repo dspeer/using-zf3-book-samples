@@ -66,7 +66,7 @@ class UserManager
     {
         // Do not allow several users with the same email address.
         if($this->checkUserExists($data['email'])) {
-            throw new \Exception("User with email address " . $data['$email'] . " already exists");
+            throw new \Exception("User with email address " . $data['email'] . " already exists");
         }
         
         // Create new User entity.
@@ -309,7 +309,13 @@ class UserManager
         $user = $this->entityManager->getRepository(User::class)
                 ->findOneByEmail($email);
         
-        if ($user==null || $user->getStatus() != User::STATUS_ACTIVE) {
+        if ($user==null) {
+            error_log('setNewPasswordByToken: user not found for email ' . $email);
+            return false;
+        }
+        
+        if ($user->getStatus() != User::STATUS_ACTIVE) {
+            error_log('setNewPasswordByToken: user is not active for email ' . $email);
             return false;
         }
                 
@@ -344,6 +350,7 @@ class UserManager
         
         // Check password length
         if (strlen($newPassword)<6 || strlen($newPassword)>64) {
+            error_log('changePassword: new password length is out of range (6-64) for user ' . $user->getEmail());
             return false;
         }
         

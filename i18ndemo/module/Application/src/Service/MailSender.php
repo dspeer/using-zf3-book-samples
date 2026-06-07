@@ -29,6 +29,7 @@ class MailSender
             $transport->send($mail);
             $result = true;
         } catch(\Exception $e) {
+            error_log('Failed to send mail to ' . $recipient . ': ' . $e->getMessage());
             $result = false;
         }
         
