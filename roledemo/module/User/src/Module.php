@@ -46,6 +46,7 @@ class Module
     		$sessionManager->start();
     		return;
     	} catch (\Exception $e) {
+    		error_log('Session validation failed: ' . $e->getMessage());
     	}
     	/**
     	 * Session validation failed: toast it and carry on.
