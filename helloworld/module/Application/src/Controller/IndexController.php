@@ -56,9 +56,8 @@ class IndexController extends AbstractActionController
             return;
         }
         
-        // Take some precautions to Make file name secure
-        str_replace("/", "", $fileName);  // Remove slashes
-        str_replace("\\", "", $fileName); // Remove back-slashes
+        // Take some precautions to make file name secure
+        $fileName = basename($fileName);
         
         // Try to open file
         $path = './data/download/' . $fileName;

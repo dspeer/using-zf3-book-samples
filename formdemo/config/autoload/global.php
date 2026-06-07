@@ -19,6 +19,8 @@ return [
     'session_config' => [
         'cookie_lifetime' => 60*60*1,  // Session cookie will expire in 1 hour.
         'gc_maxlifetime'  => 60*60*1,  // Store session data on server maximum for 1 hour.
+        'cookie_httponly' => true,
+        'cookie_secure'   => true,
     ],
     // Session manager configuration.
     'session_manager' => [
