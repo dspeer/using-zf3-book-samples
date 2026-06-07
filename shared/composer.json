@@ -1,0 +1,17 @@
+{
+    "name": "zf3-book/shared",
+    "description": "Shared utilities for the Using ZF3 Book sample applications",
+    "type": "library",
+    "license": "BSD-3-Clause",
+    "autoload": {
+        "psr-4": {
+            "Shared\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^5.6 || ^7.0",
+        "zendframework/zend-view": "^2.0",
+        "zendframework/zend-mvc": "^3.0",
+        "zendframework/zend-authentication": "^2.0"
+    }
+}

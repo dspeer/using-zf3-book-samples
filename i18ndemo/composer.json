@@ -10,11 +10,18 @@
     "homepage": "https://github.com/olegkrivtsov/using-zf3-book-samples",
     "minimum-stability": "dev",
     "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../shared"
+        }
+    ],
     "require": {
         "php": "^5.6 || ^7.0",
         "ext-gd": "*",
         "ext-mbstring": "*",
         "ext-intl": "*",
+        "zf3-book/shared": "*",
         "zendframework/zend-component-installer": "^1.1",
         "zendframework/zend-mvc": "^3.1",
         "zfcampus/zf-development-mode": "^3.2",
